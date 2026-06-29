@@ -1,0 +1,343 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ====================================================================
+   SOCOTRA · Arabic Restaurant & Café — Brand Theme
+   Palette: deep charcoal · warm dark brown · premium gold ·
+            deep red · soft bronze · warm amber · cream
+   ==================================================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-arabic: var(--font-amiri);
+
+  /* SOCOTRA brand colors */
+  --color-socotra-charcoal: #0a0705;
+  --color-socotra-coffee: #14100b;
+  --color-socotra-card: #1a1410;
+  --color-socotra-elevated: #221814;
+  --color-socotra-gold: #d4af37;
+  --color-socotra-gold-soft: #c9a55a;
+  --color-socotra-gold-bright: #e8c468;
+  --color-socotra-red: #8b1a1a;
+  --color-socotra-red-warm: #a52a2a;
+  --color-socotra-bronze: #8c6d4f;
+  --color-socotra-amber: #d97706;
+  --color-socotra-cream: #f5e6d3;
+  --color-socotra-cream-muted: #c4b5a0;
+  --color-socotra-bronze-muted: #8a7563;
+
+  /* shadcn aliases (mapped to brand) */
+  --color-card: var(--socotra-card);
+  --color-card-foreground: var(--socotra-cream);
+  --color-popover: var(--socotra-elevated);
+  --color-popover-foreground: var(--socotra-cream);
+  --color-primary: var(--socotra-gold);
+  --color-primary-foreground: var(--socotra-charcoal);
+  --color-secondary: var(--socotra-elevated);
+  --color-secondary-foreground: var(--socotra-cream);
+  --color-muted: var(--socotra-elevated);
+  --color-muted-foreground: var(--socotra-bronze-muted);
+  --color-accent: var(--socotra-gold);
+  --color-accent-foreground: var(--socotra-charcoal);
+  --color-destructive: var(--socotra-red);
+  --color-border: rgba(212, 175, 55, 0.18);
+  --color-input: rgba(212, 175, 55, 0.22);
+  --color-ring: var(--socotra-gold);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #0a0705;
+  --foreground: #f5e6d3;
+  --socotra-charcoal: #0a0705;
+  --socotra-coffee: #14100b;
+  --socotra-card: #1a1410;
+  --socotra-elevated: #221814;
+  --socotra-gold: #d4af37;
+  --socotra-gold-soft: #c9a55a;
+  --socotra-gold-bright: #e8c468;
+  --socotra-red: #8b1a1a;
+  --socotra-red-warm: #a52a2a;
+  --socotra-bronze: #8c6d4f;
+  --socotra-amber: #d97706;
+  --socotra-cream: #f5e6d3;
+  --socotra-cream-muted: #c4b5a0;
+  --socotra-bronze-muted: #8a7563;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply text-foreground;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    background-color: var(--socotra-charcoal);
+    color: var(--socotra-cream);
+    overflow-x: hidden;
+  }
+  /* Arabic mode: use Amiri for body, keep Playfair for latin headlines */
+  html.lang-ar body {
+    font-family: var(--font-amiri), 'Traditional Arabic', serif;
+    font-size: 1.02rem;
+    line-height: 1.85;
+  }
+  html.lang-ar h1,
+  html.lang-ar h2,
+  html.lang-ar h3,
+  html.lang-ar h4,
+  html.lang-ar h5,
+  html.lang-ar h6 {
+    font-family: var(--font-amiri), 'Traditional Arabic', serif;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  /* Chinese mode: use Noto Sans SC for body, Noto Serif SC for headlines */
+  html.lang-cn body {
+    font-family: var(--font-noto-sans-sc), 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }
+  html.lang-cn h1,
+  html.lang-cn h2,
+  html.lang-cn h3,
+  html.lang-cn h4,
+  html.lang-cn h5,
+  html.lang-cn h6 {
+    font-family: var(--font-noto-serif-sc), var(--font-playfair), 'PingFang SC', 'Microsoft YaHei', serif;
+    letter-spacing: 0;
+  }
+  /* English mode (default) */
+  html.lang-en body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+  html.lang-en h1,
+  html.lang-en h2,
+  html.lang-en h3,
+  html.lang-en h4,
+  html.lang-en h5,
+  html.lang-en h6 {
+    font-family: var(--font-playfair), Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair), Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.3);
+    color: var(--socotra-cream);
+  }
+  /* RTL adjustments: flip horizontal-only spacing utilities */
+  [dir="rtl"] .flip-rtl {
+    transform: scaleX(-1);
+  }
+}
+
+/* ====================================================================
+   Custom utilities
+   ==================================================================== */
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+  .font-arabic {
+    font-family: var(--font-amiri), 'Traditional Arabic', serif;
+  }
+
+  /* Premium gold text gradient */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #e8c468 0%, #d4af37 45%, #a8821f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Warm cream gradient for headlines */
+  .text-cream-gradient {
+    background: linear-gradient(180deg, #fff8ec 0%, #f5e6d3 60%, #d4b896 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Gold border glow */
+  .border-gold-glow {
+    box-shadow:
+      0 0 0 1px rgba(212, 175, 55, 0.4),
+      0 0 24px -4px rgba(212, 175, 55, 0.35),
+      0 12px 40px -8px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Card hover lift */
+  .card-hover-lift {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.5s ease;
+  }
+  .card-hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 0 0 1px rgba(212, 175, 55, 0.55),
+      0 0 32px -2px rgba(212, 175, 55, 0.4),
+      0 24px 60px -12px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Image zoom on hover */
+  .img-zoom {
+    overflow: hidden;
+  }
+  .img-zoom img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .img-zoom:hover img {
+    transform: scale(1.08);
+  }
+
+  /* Pulsing gold glow for CTA */
+  .pulse-gold {
+    animation: pulse-gold 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse-gold {
+    0%, 100% {
+      box-shadow:
+        0 0 0 0 rgba(212, 175, 55, 0.55),
+        0 8px 24px -6px rgba(212, 175, 55, 0.4);
+    }
+    50% {
+      box-shadow:
+        0 0 0 8px rgba(212, 175, 55, 0),
+        0 12px 36px -4px rgba(212, 175, 55, 0.55);
+    }
+  }
+
+  /* Hero cinematic Ken-Burns drift */
+  .ken-burns {
+    animation: ken-burns 22s ease-out infinite alternate;
+  }
+  @keyframes ken-burns {
+    0%   { transform: scale(1.08) translate(0, 0); }
+    100% { transform: scale(1.18) translate(-2%, -2%); }
+  }
+
+  /* Slow parallax drift for background pattern */
+  .pattern-drift {
+    animation: pattern-drift 60s linear infinite;
+  }
+  @keyframes pattern-drift {
+    0%   { background-position: 0 0; }
+    100% { background-position: 200px 200px; }
+  }
+
+  /* Steam / shimmer overlay */
+  .shimmer-overlay {
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 240, 200, 0.08) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 4s linear infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Arabic pattern background (subtle) */
+  .bg-arabian-pattern {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M40 12 L68 40 L40 68 L12 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M0 0 L20 20 M80 0 L60 20 M0 80 L20 60 M80 80 L60 60'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 80px;
+  }
+
+  /* Film grain texture */
+  .grain-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.7 0 0 0 0 0.4 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Vertical fade mask for scrollers */
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  /* Custom thin scrollbar */
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.55);
+  }
+
+  /* Hide scrollbar for filter chips row */
+  .scroll-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scroll-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ====================================================================
+   Custom keyframe animations (for framer-motion fallback / CSS-only)
+   ==================================================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowZoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
